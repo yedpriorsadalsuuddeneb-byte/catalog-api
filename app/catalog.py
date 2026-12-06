@@ -3,8 +3,6 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-import pandas as pd
-
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 TOKEN = re.compile(r"[a-z0-9]+")
 
@@ -14,6 +12,7 @@ def tokenize(text):
 
 
 def build():
+    import pandas as pd
     started = time.perf_counter()
     df = pd.read_csv(DATA_DIR / "products.csv")
     products = df.to_dict(orient="records")
@@ -41,3 +40,11 @@ def build():
 
     elapsed_ms = round((time.perf_counter() - started) * 1000)
     return by_id, index, stats, elapsed_ms
+
+def load():
+    import pickle
+    started = time.perf_counter()
+    with open(DATA_DIR / "catalog.pkl", "rb") as f:
+        data = pickle.load(f)
+    elapsed_ms = round((time.perf_counter() - started) * 1000)
+    return data["products"], data["index"], data["stats"], elapsed_ms
