@@ -10,7 +10,7 @@ from app import catalog
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger("catalog-api")
 
-PRODUCTS, INDEX, CATEGORY_STATS, BUILD_MS = catalog.build()
+PRODUCTS, INDEX, CATEGORY_STATS, BUILD_MS = catalog.load()
 STARTUP_MS = round((time.perf_counter() - _t0) * 1000)
 
 log.info(
